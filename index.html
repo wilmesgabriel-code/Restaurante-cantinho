@@ -1,372 +1,654 @@
-```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cardápio Digital • Restaurante Cantinho</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
-          },
-          colors: {
-            carbon: {
-              950: '#09090B',
-              900: '#0F0F0F',
-              850: '#18181B',
-              800: '#1F1F23',
-              700: '#27272A',
-              600: '#3F3F46',
-            },
-            gold: {
-              300: '#FDE047',
-              400: '#FACC15',
-              500: '#EAB308',
-              600: '#CA8A04',
-            },
-            whatsapp: {
-              500: '#25D366',
-              600: '#1ebe5d',
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <title>Restaurante Cantinho — Cardápio Digital</title>
   <style>
-    /* Suavização de rolagem e micro-animações */
-    html {
-      scroll-behavior: smooth;
+    :root {
+      --bg: #0b0b0c;
+      --surface: #151518;
+      --surface-2: #1f1f24;
+      --yellow: #facc15;
+      --yellow-hover: #eab308;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: #2e2e36;
+      --danger: #ef4444;
     }
-    .tap-highlight-transparent {
-      -webkit-tap-highlight-color: transparent;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    @keyframes popIn {
-      0% { transform: scale(0.96); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px 14px 110px;
+      line-height: 1.45;
     }
-    .animate-pop {
-      animation: popIn 0.2s ease-out forwards;
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
     }
-    /* Customização de scrollbar discreta */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--yellow);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
     }
-    ::-webkit-scrollbar-track {
-      background: #0F0F0F;
+
+    .badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: #0b0b0c;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #27272A;
-      border-radius: 9999px;
+
+    h1 {
+      font-size: 24px;
+      color: var(--yellow);
+      margin-bottom: 6px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #FACC15;
+
+    .sub {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .rule-box {
+      margin-top: 12px;
+      background: rgba(250, 204, 21, 0.12);
+      border-left: 4px solid var(--yellow);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fef08a;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title h2 {
+      font-size: 18px;
+      color: var(--yellow);
+    }
+
+    .price-tag {
+      background: var(--yellow);
+      color: #0b0b0c;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .list-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chip.active {
+      background: var(--yellow);
+      color: #0b0b0c;
+      border-color: var(--yellow);
+      font-weight: 700;
+    }
+
+    .grid-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .option-btn.selected {
+      background: var(--yellow);
+      color: #0b0b0c;
+      border-color: var(--yellow);
+      font-weight: 800;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .alert {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    textarea, input {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--yellow);
+      color: #0b0b0c;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .btn-primary:hover {
+      background: var(--yellow-hover);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: transparent;
+      color: var(--yellow);
+      border: 1px solid var(--yellow);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .cart-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .remove-btn {
+      background: #27272a;
+      color: #f4f4f5;
+      border: 1px solid #3f3f46;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .summary-box {
+      background: #111114;
+      border: 1px dashed var(--yellow);
+      border-radius: 12px;
+      padding: 12px;
+      white-space: pre-wrap;
+      font-size: 13px;
+      color: #fef9c3;
+      margin-top: 10px;
+    }
+
+    .whatsapp-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: var(--yellow);
+      color: #0b0b0c;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 900;
+      margin-top: 14px;
+    }
+
+    .footer-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(11, 11, 12, 0.96);
+      border-top: 1px solid var(--yellow);
+      padding: 12px 14px;
+      z-index: 50;
+    }
+
+    .footer-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-link {
+      background: var(--yellow);
+      color: #0b0b0c;
+      text-decoration: none;
+      font-weight: 900;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      white-space: nowrap;
     }
   </style>
 </head>
-<body class="bg-carbon-900 text-zinc-100 font-sans antialiased pb-28 selection:bg-gold-400 selection:text-carbon-950">
+<body>
+  <div class="container">
+    <header class="header">
+      <span class="badge">Cardápio Diário</span>
+      <h1>Restaurante Cantinho</h1>
+      <p class="sub">Rua Arnaldo Thá, 75 • WhatsApp (41) 99940-8500</p>
+      <div class="rule-box">
+        Atenção: Nas marmitex é permitida apenas 1 opção de carne/proteína por unidade.
+      </div>
+    </header>
 
-  <!-- Toast / Notificação Flutuante (sem uso de alert()) -->
-  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+    <section class="card">
+      <div class="card-title">
+        <h2>Buffet do Dia</h2>
+        <span class="price-tag">R$ 28,00</span>
+      </div>
+      <div class="list-items">
+        <span class="chip active">Feijão branco/preto</span>
+        <span class="chip active">Arroz</span>
+        <span class="chip active">Macarrão alho e óleo</span>
+        <span class="chip active">Farofa</span>
+        <span class="chip active">Abobrinha e cenoura refogado</span>
+        <span class="chip active">Batata palha</span>
+        <span class="chip active">Pernil assado</span>
+        <span class="chip active">Strogonoff de frango</span>
+      </div>
+      <button type="button" class="btn-primary" id="addBuffetBtn">
+        Adicionar Buffet ao Pedido (R$ 28,00)
+      </button>
+    </section>
 
-  <!-- Modal de Pré-visualização da Mensagem WhatsApp (Demonstração para o Dono) -->
-  <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="animate-pop bg-carbon-800 border border-carbon-600 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl">
-      <div class="bg-carbon-850 px-5 py-4 border-b border-carbon-700 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-gold-400"></span>
-          <h3 class="font-display font-bold text-sm sm:text-base text-white">
-            Prévia da Mensagem no WhatsApp
-          </h3>
-        </div>
-        <button
-          type="button"
-          onclick="closeWhatsAppPreviewModal()"
-          class="text-zinc-400 hover:text-white bg-carbon-700 hover:bg-carbon-600 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition cursor-pointer"
-          aria-label="Fechar prévia"
-        >
-          ✕
+    <section class="card" id="marmitexSection">
+      <div class="card-title">
+        <h2>Montar Marmitex</h2>
+        <span class="price-tag" id="currentPriceDisplay">Escolha o tamanho</span>
+      </div>
+
+      <p class="hint" style="margin-bottom: 8px; font-weight: 700; color: var(--text);">1. Escolha o tamanho:</p>
+      <div class="grid-options" id="sizeOptions">
+        <button type="button" class="option-btn" data-size="Pequena" data-price="20">
+          <span>Marmitex Pequena</span>
+          <span>R$ 20,00</span>
+        </button>
+        <button type="button" class="option-btn" data-size="Média" data-price="22">
+          <span>Marmitex Média</span>
+          <span>R$ 22,00</span>
+        </button>
+        <button type="button" class="option-btn" data-size="Grande" data-price="24">
+          <span>Marmitex Grande</span>
+          <span>R$ 24,00</span>
         </button>
       </div>
-      <div class="p-5 space-y-3">
-        <p class="text-xs text-zinc-400">
-          É exatamente assim que o pedido chega pronto e organizado no WhatsApp <strong class="text-gold-400">(41) 99940-8500</strong>:
-        </p>
-        <div class="bg-[#0b141a] border border-emerald-900/60 rounded-2xl p-4 text-xs sm:text-sm text-zinc-100 font-mono whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto shadow-inner" id="whatsapp-preview-content"></div>
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button
-            type="button"
-            onclick="copyPreviewModalText()"
-            class="px-4 py-2.5 rounded-xl bg-carbon-700 hover:bg-carbon-600 text-zinc-200 text-xs font-semibold transition cursor-pointer"
-          >
-            📋 Copiar exemplo
-          </button>
-          <button
-            type="button"
-            onclick="closeWhatsAppPreviewModal()"
-            class="px-4 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-500 text-carbon-950 text-xs font-bold transition cursor-pointer"
-          >
-            Entendi
-          </button>
-        </div>
+
+      <p class="hint" style="margin: 14px 0 8px; font-weight: 700; color: var(--text);">
+        2. Escolha APENAS 1 opção de proteína:
+      </p>
+      <div class="grid-options" id="proteinOptions">
+        <button type="button" class="option-btn" data-protein="Bife">
+          <span>Bife</span>
+          <span>1 opção</span>
+        </button>
+        <button type="button" class="option-btn" data-protein="Sassami a milanesa frito">
+          <span>Sassami a milanesa frito</span>
+          <span>1 opção</span>
+        </button>
+        <button type="button" class="option-btn" data-protein="Peixe">
+          <span>Peixe</span>
+          <span>1 opção</span>
+        </button>
+        <button type="button" class="option-btn" data-protein="Peito de Frango">
+          <span>Peito de Frango</span>
+          <span>1 opção</span>
+        </button>
+        <button type="button" class="option-btn" data-protein="Omelete (2 ovos, mussarela, tomate, cebola, chimichuri)">
+          <span>Omelete (2 ovos, mussarela, tomate, cebola, chimichuri)</span>
+          <span>1 opção</span>
+        </button>
       </div>
+
+      <p class="hint" style="margin: 14px 0 8px; font-weight: 700; color: var(--text);">
+        3. Acompanhamentos do dia (toque para marcar/desmarcar):
+      </p>
+      <div class="list-items" id="sidesContainer">
+        <button type="button" class="chip active" data-side="Feijão branco/preto">Feijão branco/preto</button>
+        <button type="button" class="chip active" data-side="Arroz">Arroz</button>
+        <button type="button" class="chip active" data-side="Macarrão alho e óleo">Macarrão alho e óleo</button>
+        <button type="button" class="chip active" data-side="Farofa">Farofa</button>
+        <button type="button" class="chip active" data-side="Abobrinha e cenoura refogado">Abobrinha e cenoura refogado</button>
+        <button type="button" class="chip active" data-side="Batata palha">Batata palha</button>
+        <button type="button" class="chip active" data-side="Pernil assado">Pernil assado</button>
+        <button type="button" class="chip active" data-side="Strogonoff de frango">Strogonoff de frango</button>
+      </div>
+
+      <label for="obsInput" class="hint" style="display:block; margin-top:12px; font-weight:700; color:var(--text);">
+        Observações (opcional):
+      </label>
+      <textarea id="obsInput" rows="2" placeholder="Ex.: sem cebola, caprichar no arroz..."></textarea>
+
+      <div class="alert" id="formAlert"></div>
+
+      <button type="button" class="btn-primary" id="addMarmitexBtn">
+        Adicionar Marmitex ao Pedido
+      </button>
+    </section>
+
+    <section class="card" id="pedidoSection">
+      <div class="card-title">
+        <h2>Seu Pedido</h2>
+        <span class="price-tag" id="totalDisplay">Total: R$ 0,00</span>
+      </div>
+
+      <label for="customerAddress" class="hint" style="display:block; font-weight:700; color:var(--text);">
+        Seu endereço de entrega (opcional):
+      </label>
+      <input type="text" id="customerAddress" placeholder="Ex.: Rua Arnaldo Thá, 75 ou retirada no local" />
+
+      <div id="cartList" style="margin-top: 12px;">
+        <p class="hint">Nenhum item adicionado ainda.</p>
+      </div>
+
+      <button type="button" class="btn-secondary" id="togglePreviewBtn">
+        Ver exemplo de mensagem WhatsApp
+      </button>
+
+      <div class="summary-box" id="messagePreview" style="display: none;"></div>
+
+      <a id="whatsappSendBtn" class="whatsapp-btn" href="https://wa.me/5541999408500" target="_blank" rel="noopener noreferrer">
+        Enviar Pedido no WhatsApp
+      </a>
+    </section>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-inner">
+      <div>
+        <div style="font-size:12px; color:#a1a1aa;">Total do pedido</div>
+        <div id="barTotal" style="font-size:16px; font-weight:900; color:#facc15;">R$ 0,00</div>
+      </div>
+      <a id="barWhatsappBtn" class="footer-link" href="#pedidoSection">
+        Finalizar / WhatsApp
+      </a>
     </div>
   </div>
 
-  <!-- Cabeçalho do Restaurante (Preto & Amarelo) -->
-  <header class="bg-carbon-950 border-b border-carbon-700 relative overflow-hidden">
-    <!-- Detalhe decorativo amarelo sutil no topo -->
-    <div class="h-1.5 w-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-300"></div>
-    <div class="absolute inset-0 opacity-[0.04] pointer-events-none" style="background-image: radial-gradient(#FACC15 1px, transparent 1px); background-size: 18px 18px;"></div>
+  <script>
+    const WHATSAPP_NUMBER = "5541999408500";
+    let selectedSize = null;
+    let selectedPrice = 0;
+    let selectedProtein = null;
+    let cart = [];
 
-    <div class="max-w-2xl mx-auto px-4 pt-6 pb-7 relative z-10">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <span class="inline-flex items-center gap-2 bg-carbon-800 text-gold-400 text-xs font-bold px-3 py-1 rounded-full border border-gold-400/30">
-          <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
-          Cardápio Diário • Aberto para Pedidos
-        </span>
-        <span class="text-xs font-bold text-carbon-950 bg-gold-400 px-2.5 py-1 rounded-full">
-          Pedido Direto • Sem Taxas
-        </span>
-      </div>
+    const sizeButtons = document.querySelectorAll("#sizeOptions .option-btn");
+    const proteinButtons = document.querySelectorAll("#proteinOptions .option-btn");
+    const sideButtons = document.querySelectorAll("#sidesContainer .chip");
+    const currentPriceDisplay = document.getElementById("currentPriceDisplay");
+    const formAlert = document.getElementById("formAlert");
+    const obsInput = document.getElementById("obsInput");
+    const addMarmitexBtn = document.getElementById("addMarmitexBtn");
+    const addBuffetBtn = document.getElementById("addBuffetBtn");
+    const cartList = document.getElementById("cartList");
+    const totalDisplay = document.getElementById("totalDisplay");
+    const barTotal = document.getElementById("barTotal");
+    const customerAddress = document.getElementById("customerAddress");
+    const whatsappSendBtn = document.getElementById("whatsappSendBtn");
+    const messagePreview = document.getElementById("messagePreview");
+    const togglePreviewBtn = document.getElementById("togglePreviewBtn");
 
-      <!-- Nome oficial do restaurante + endereço -->
-      <h1 id="restaurant-title" contenteditable="true" spellcheck="false" title="Clique para editar o nome do restaurante na demonstração" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-white outline-none focus:ring-2 focus:ring-gold-400/50 rounded-lg">
-        Restaurante Cantinho
-      </h1>
+    function showAlert(msg) {
+      formAlert.textContent = msg;
+      formAlert.classList.add("show");
+    }
 
-      <p class="text-zinc-300 text-xs sm:text-sm mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-        <span class="inline-flex items-center gap-1.5 text-zinc-300">
-          <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-          </svg>
-          Rua Arnaldo Thá, 75
-        </span>
-        <span class="text-zinc-600">•</span>
-        <span class="inline-flex items-center gap-1.5 text-gold-400 font-semibold">
-          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-          </svg>
-          (41) 99940-8500
-        </span>
-      </p>
+    function clearAlert() {
+      formAlert.textContent = "";
+      formAlert.classList.remove("show");
+    }
 
-      <!-- Aviso em destaque da regra da casa -->
-      <div class="mt-4 bg-carbon-800 border border-gold-400/40 rounded-2xl p-3.5 flex items-start gap-3">
-        <span class="w-6 h-6 rounded-lg bg-gold-400 text-carbon-950 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
-          !
-        </span>
-        <div class="text-xs sm:text-sm text-zinc-200 leading-snug">
-          <strong class="font-bold text-gold-400">Regra da casa:</strong> Nas marmitex é permitida <span class="underline decoration-gold-400 font-semibold text-white">apenas 1 opção de carne</span> por unidade.
-        </div>
-      </div>
-    </div>
-  </header>
+    sizeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sizeButtons.forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedSize = btn.dataset.size;
+        selectedPrice = Number(btn.dataset.price);
+        currentPriceDisplay.textContent = `R$ ${selectedPrice.toFixed(2).replace(".", ",")}`;
+        clearAlert();
+      });
+    });
 
-  <!-- Navegação Rápida por Abas -->
-  <nav class="sticky top-0 z-30 bg-carbon-950/95 backdrop-blur-md border-b border-carbon-700 shadow-lg">
-    <div class="max-w-2xl mx-auto px-4 flex items-center gap-2 py-2.5 overflow-x-auto">
-      <a href="#secao-marmitex" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-400 text-carbon-950 shadow-xs shrink-0 transition hover:bg-gold-300">
-        🍱 Montar Marmitex
-      </a>
-      <a href="#secao-buffet" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-carbon-800 text-zinc-200 border border-carbon-700 hover:border-gold-400/50 shrink-0 transition">
-        🍽️ Buffet (R$ 28)
-      </a>
-      <a href="#secao-pedido" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-carbon-800 text-zinc-200 border border-carbon-700 hover:border-gold-400/50 shrink-0 transition ml-auto flex items-center gap-1.5">
-        <span>🛒 Pedido</span>
-        <span id="nav-cart-badge" class="bg-gold-400 text-carbon-950 text-[11px] font-extrabold px-2 py-0.5 rounded-full">0</span>
-      </a>
-    </div>
-  </nav>
+    // Regra estrita: apenas 1 opção de proteína por marmitex
+    proteinButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const alreadySelected = btn.classList.contains("selected");
+        proteinButtons.forEach((b) => b.classList.remove("selected"));
+        if (!alreadySelected) {
+          btn.classList.add("selected");
+          selectedProtein = btn.dataset.protein;
+        } else {
+          selectedProtein = null;
+        }
+        clearAlert();
+      });
+    });
 
-  <!-- Conteúdo Principal -->
-  <main class="max-w-2xl mx-auto px-4 pt-5 space-y-6">
+    sideButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.classList.toggle("active");
+      });
+    });
 
-    <!-- SEÇÃO 1: BUFFET DO DIA -->
-    <section id="secao-buffet" class="bg-carbon-800 rounded-3xl border border-carbon-700 shadow-lg overflow-hidden">
-      <div class="p-5 sm:p-6">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-carbon-950 bg-gold-400 px-2.5 py-1 rounded-lg mb-2">
-              Servido no Local
-            </span>
-            <h2 class="font-display text-xl font-bold text-white">
-              Buffet do Dia
-            </h2>
-            <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">
-              Comida caseira fresquinha preparada hoje
-            </p>
-          </div>
-          <div class="text-right bg-carbon-850 border border-gold-400/40 px-4 py-2.5 rounded-2xl">
-            <span class="block text-[11px] font-medium text-zinc-400">Valor único</span>
-            <span class="font-display text-xl font-extrabold text-gold-400">R$ 28,00</span>
-          </div>
-        </div>
+    addBuffetBtn.addEventListener("click", () => {
+      cart.push({
+        type: "Buffet",
+        title: "Buffet do Dia",
+        price: 28,
+        details: []
+      });
+      renderCart();
+    });
 
-        <!-- Lista de Pratos do Buffet -->
-        <div class="mt-4 pt-4 border-t border-carbon-700">
-          <p class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">
-            Itens disponíveis hoje no buffet:
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-zinc-200">
-            <div class="flex items-center gap-2.5 bg-carbon-850 px-3.5 py-2.5 rounded-xl border border-carbon-700/80">
-              <span class="text-gold-400 font-bold">•</span> Feijão branco / preto
+    addMarmitexBtn.addEventListener("click", () => {
+      if (!selectedSize) {
+        showAlert("Selecione o tamanho da marmitex (Pequena, Média ou Grande).");
+        return;
+      }
+      if (!selectedProtein) {
+        showAlert("Selecione 1 opção de carne/proteína para a marmitex.");
+        return;
+      }
+
+      const chosenSides = Array.from(document.querySelectorAll("#sidesContainer .chip.active"))
+        .map((el) => el.dataset.side);
+
+      const obs = obsInput.value.trim();
+
+      cart.push({
+        type: "Marmitex",
+        title: `Marmitex ${selectedSize}`,
+        price: selectedPrice,
+        protein: selectedProtein,
+        sides: chosenSides,
+        obs: obs
+      });
+
+      obsInput.value = "";
+      clearAlert();
+      renderCart();
+    });
+
+    function buildWhatsAppMessage() {
+      if (cart.length === 0) {
+        return "Olá Restaurante Cantinho! Gostaria de fazer um pedido.";
+      }
+
+      let lines = ["*Novo Pedido — Restaurante Cantinho*", ""];
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        total += item.price;
+        const priceFmt = `R$ ${item.price.toFixed(2).replace(".", ",")}`;
+        if (item.type === "Buffet") {
+          lines.push(`${index + 1}. *${item.title}* — ${priceFmt}`);
+        } else {
+          lines.push(`${index + 1}. *${item.title}* — ${priceFmt}`);
+          lines.push(`   • Proteína (1): ${item.protein}`);
+          if (item.sides && item.sides.length > 0) {
+            lines.push(`   • Acompanhamentos: ${item.sides.join(", ")}`);
+          }
+          if (item.obs) {
+            lines.push(`   • Obs: ${item.obs}`);
+          }
+        }
+        lines.push("");
+      });
+
+      const addressVal = customerAddress.value.trim();
+      if (addressVal) {
+        lines.push(`*Endereço:* ${addressVal}`);
+      }
+      lines.push(`*Total:* R$ ${total.toFixed(2).replace(".", ",")}`);
+
+      return lines.join("\n").trim();
+    }
+
+    function renderCart() {
+      if (cart.length === 0) {
+        cartList.innerHTML = '<p class="hint">Nenhum item adicionado ainda.</p>';
+      } else {
+        cartList.innerHTML = "";
+        cart.forEach((item, idx) => {
+          const div = document.createElement("div");
+          div.className = "cart-item";
+          const priceFmt = `R$ ${item.price.toFixed(2).replace(".", ",")}`;
+          let meta = "";
+          if (item.type === "Marmitex") {
+            meta = `<div class="hint" style="margin-top:4px;">Carne: <strong>${item.protein}</strong></div>`;
+            if (item.sides && item.sides.length) {
+              meta += `<div class="hint">Acomp.: ${item.sides.join(", ")}</div>`;
+            }
+            if (item.obs) {
+              meta += `<div class="hint">Obs: ${item.obs}</div>`;
+            }
+          }
+          div.innerHTML = `
+            <div>
+              <div style="font-weight:700;">${item.title} — ${priceFmt}</div>
+              ${meta}
             </div>
-            <div class="flex items-center gap-2.5 bg-carbon-850 px-3.5 py-2.5 rounded-xl border border-carbon-700/80">
-              <span class="text-gold-400 font-bold">•</span> Arroz
-            </div>
-            <div class="flex items-center gap-2.5 bg-carbon-850 px-3.5 py-2.5 rounded-xl border border-carbon-700/80">
-              <span class="text-gold-400 font-bold">•</span> Macarrão alho e óleo
-            </div>
-            <div class="flex items-center gap-2.5 bg-carbon-850 px-3.5 py-2.5 rounded-xl border border-carbon-700/80">
-              <span class="text-gold-400 font-bold">•</span> Farofa
-            </div>
-            <div class="flex items-center gap-2.5 bg-carbon-850 px-3.5 py-2.5 rounded-xl border border-carbon-700/80">
-              <span class="text-gold-400 font-bold">•</span> Abobrinha e cenoura refogado
-            </div>
-            <div class="flex items-center gap-2.5 bg-carbon-850 px-3.5 py-2.5 rounded-xl border border-carbon-700/80">
-              <span class="text-gold-400 font-bold">•</span> Batata palha
-            </div>
-            <div class="flex items-center gap-2.5 bg-gold-400/10 px-3.5 py-2.5 rounded-xl border border-gold-400/35 font-semibold text-gold-300">
-              <span class="text-gold-400 font-bold">★</span> Pernil assado
-            </div>
-            <div class="flex items-center gap-2.5 bg-gold-400/10 px-3.5 py-2.5 rounded-xl border border-gold-400/35 font-semibold text-gold-300">
-              <span class="text-gold-400 font-bold">★</span> Strogonoff de frango
-            </div>
-          </div>
-        </div>
+            <button type="button" class="remove-btn" data-index="${idx}">Remover</button>
+          `;
+          cartList.appendChild(div);
+        });
 
-        <div class="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-carbon-700">
-          <p class="text-xs text-zinc-400">
-            Deseja incluir o buffet do dia no seu pedido?
-          </p>
-          <button
-            type="button"
-            onclick="addBuffetToCart()"
-            class="tap-highlight-transparent inline-flex items-center justify-center gap-2 bg-carbon-950 hover:bg-black border border-gold-400 text-gold-400 text-sm font-bold px-4 py-3 rounded-2xl transition cursor-pointer"
-          >
-            <span>+ Adicionar Buffet (R$ 28,00)</span>
-          </button>
-        </div>
-      </div>
-    </section>
+        cartList.querySelectorAll(".remove-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const index = Number(btn.dataset.index);
+            cart.splice(index, 1);
+            renderCart();
+          });
+        });
+      }
 
-    <!-- SEÇÃO 2: CONSTRUTOR INTERATIVO DE MARMITEX -->
-    <section id="secao-marmitex" class="bg-carbon-800 rounded-3xl border border-carbon-700 shadow-lg overflow-hidden">
-      <div class="bg-carbon-850 px-5 sm:px-6 py-4 border-b border-carbon-700 flex items-center justify-between gap-2">
-        <div>
-          <h2 class="font-display text-xl font-bold text-white">
-            🍱 Monte sua Marmitex
-          </h2>
-          <p class="text-xs sm:text-sm text-zinc-400">
-            Escolha o tamanho, 1 proteína e seus acompanhamentos
-          </p>
-        </div>
-        <span class="text-xs font-extrabold text-carbon-950 bg-gold-400 px-3 py-1.5 rounded-xl shrink-0">
-          4 Passos
-        </span>
-      </div>
+      const total = cart.reduce((acc, item) => acc + item.price, 0);
+      const totalFmt = `Total: R$ ${total.toFixed(2).replace(".", ",")}`;
+      totalDisplay.textContent = totalFmt;
+      barTotal.textContent = `R$ ${total.toFixed(2).replace(".", ",")}`;
 
-      <div class="p-5 sm:p-6 space-y-6">
+      const msg = buildWhatsAppMessage();
+      messagePreview.textContent = msg;
+      whatsappSendBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
 
-        <!-- PASSO 1: TAMANHO DA MARMITEX -->
-        <div>
-          <div class="flex items-center justify-between mb-3">
-            <label class="font-display font-bold text-base text-white flex items-center gap-2.5">
-              <span class="w-6 h-6 rounded-full bg-gold-400 text-carbon-950 text-xs font-extrabold inline-flex items-center justify-center">1</span>
-              Escolha o Tamanho
-            </label>
-            <span class="text-xs font-semibold bg-carbon-700 text-zinc-300 px-2.5 py-1 rounded-lg">
-              Obrigatório
-            </span>
-          </div>
+    customerAddress.addEventListener("input", renderCart);
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="size-options">
-            <!-- Pequena -->
-            <label class="cursor-pointer tap-highlight-transparent relative">
-              <input type="radio" name="marmitex-size" value="Pequena" data-price="20" class="peer sr-only" onchange="updateBuilderSummary()" />
-              <div class="p-4 rounded-2xl border-2 border-carbon-700 bg-carbon-850 peer-checked:border-gold-400 peer-checked:bg-gold-400/10 transition flex sm:flex-col items-center sm:items-start justify-between gap-2">
-                <div>
-                  <span class="block font-bold text-white text-base">Pequena</span>
-                  <span class="block text-xs text-zinc-400 mt-0.5">Porção leve</span>
-                </div>
-                <span class="font-display font-extrabold text-gold-400 text-lg">R$ 20,00</span>
-              </div>
-            </label>
+    togglePreviewBtn.addEventListener("click", () => {
+      const isHidden = messagePreview.style.display === "none";
+      messagePreview.style.display = isHidden ? "block" : "none";
+      togglePreviewBtn.textContent = isHidden
+        ? "Esconder exemplo de mensagem WhatsApp"
+        : "Ver exemplo de mensagem WhatsApp";
+    });
 
-            <!-- Média (Padrão sugerido) -->
-            <label class="cursor-pointer tap-highlight-transparent relative">
-              <input type="radio" name="marmitex-size" value="Média" data-price="22" class="peer sr-only" checked onchange="updateBuilderSummary()" />
-              <div class="p-4 rounded-2xl border-2 border-carbon-700 bg-carbon-850 peer-checked:border-gold-400 peer-checked:bg-gold-400/10 transition flex sm:flex-col items-center sm:items-start justify-between gap-2">
-                <div>
-                  <div class="flex items-center gap-1.5">
-                    <span class="font-bold text-white text-base">Média</span>
-                    <span class="text-[10px] font-extrabold uppercase bg-gold-400 text-carbon-950 px-1.5 py-0.5 rounded">Top</span>
-                  </div>
-                  <span class="block text-xs text-zinc-400 mt-0.5">Bem servida</span>
-                </div>
-                <span class="font-display font-extrabold text-gold-400 text-lg">R$ 22,00</span>
-              </div>
-            </label>
+    renderCart();
+  </script>
+</body>
+        </html>
 
-            <!-- Grande -->
-            <label class="cursor-pointer tap-highlight-transparent relative">
-              <input type="radio" name="marmitex-size" value="Grande" data-price="24" class="peer sr-only" onchange="updateBuilderSummary()" />
-              <div class="p-4 rounded-2xl border-2 border-carbon-700 bg-carbon-850 peer-checked:border-gold-400 peer-checked:bg-gold-400/10 transition flex sm:flex-col items-center sm:items-start justify-between gap-2">
-                <div>
-                  <span class="block font-bold text-white text-base">Grande</span>
-                  <span class="block text-xs text-zinc-400 mt-0.5">Fome reforçada</span>
-                </div>
-                <span class="font-display font-extrabold text-gold-400 text-lg">R$ 24,00</span>
-              </div>
-            </label>
-          </div>
-        </div>
-
-        <!-- PASSO 2: PROTEÍNA (TRAVA VISUAL E LÓGICA ESTRITA DE 1 OPÇÃO) -->
-        <div class="pt-5 border-t border-carbon-700">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <label class="font-display font-bold text-base text-white flex items-center gap-2.5">
-              <span class="w-6 h-6 rounded-full bg-gold-400 text-carbon-950 text-xs font-extrabold inline-flex items-center justify-center">2</span>
-              Escolha a Proteína
-            </label>
-            <span id="protein-counter-badge" class="text-xs font-bold bg-gold-400/15 text-gold-300 border border-gold-400/40 px-2.5 py-1 rounded-lg">
-              0 de 1 selecionada (Obrigatório)
-            </span>
-          </div>
-
-          <div class="text-xs text-gold-300 bg-gold-400/10 border border-gold-400/30 rounded-xl px-3.5 py-2.5 mb-3 font-medium flex items-center gap-2">
-            <span>⚠️</span>
-            <span><strong>Regra da casa:</strong> 1 opção de carne por marmitex. Ao marcar outra, a anterior é desmarcada automaticamente.</span>
-          </div>
-
-          <div class="space-y-2.5" id="protein-options">
-            <!-- Bife -->
-            <label class="cursor-pointer tap-highlight-transparent block">
-              <input type="radio" name="marmitex-protein" value="Bife" class="peer sr-only" onchange="handleProteinChange()" />
-              <div class="p-3.5 rounded-2xl border-2 border-carbon-700 bg-carbon-850 peer-checked:border-gold-400 peer-checked:bg-gold-400/10 transition flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                  <span class="w-5 h-5 rounded-full border-2 border-zinc-500 flex items-center justify-center shrink-0 protein-radio-dot">
-                    <span class="w-2.5 h-2.5 rounded-full bg-gold-400 opacity-0 transition-opacity"></span>
-                  </span>
-                  <span class="font-semibold text-white text-sm sm:text-base">Bife</span>
-                </div>
-                <span class="text-xs font-semibold text-zinc-400">1 opção</span>
-              </div>
-            </label>
-
-            <!-- Sassami à milanesa frito -->
-            <label class="cursor-pointer tap-highlight-transparent block">
-              <input type="radio" name="marmitex-protein" value="Sassami
+    
+      
